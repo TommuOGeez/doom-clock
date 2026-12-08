@@ -1,0 +1,14 @@
+# Never publish signing material or secrets
+*.jks
+*.keystore
+keystore.properties
+keys-KEEP-SAFE/
+android/local.properties
+android/key.properties
+google-services.json
+.env
+.env.*
+*.pem
+*.p12
+node_modules/
+.DS_Store

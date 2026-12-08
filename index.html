@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Doom Clock · the saxophones are getting louder</title>
+<meta name="description" content="A deadline tracker where doom builds the closer you get. Free, private, works offline.">
+<meta name="theme-color" content="#06121a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Doom Clock">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="vignette" aria-hidden="true"></div>
+<main id="app">
+  <header class="top">
+    <div class="brand"><span class="logo">🎷</span><span>Doom Clock</span></div>
+    <button class="icon-btn" id="settingsBtn" aria-label="Settings">⚙️</button>
+  </header>
+
+  <div id="installHint" class="install" hidden>
+    <span id="installText"></span>
+    <button class="btn small" id="installGo" hidden>Install</button>
+    <button class="icon-btn" id="installX" aria-label="Dismiss">✕</button>
+  </div>
+
+  <section id="hero" class="hero" data-stage="0">
+    <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="hero-emoji" id="heroEmoji">🌿</div>
+    <h1 id="stageName">Quiet on the creek</h1>
+    <p id="stageSub" class="sub"></p>
+    <div class="next">
+      <div id="heroName" class="next-name"></div>
+      <div id="heroCount" class="next-count"></div>
+      <div id="heroWhen" class="next-when"></div>
+    </div>
+    <div class="meter" aria-hidden="true"><div id="meterFill"></div></div>
+    <div class="meter-pct" id="meterPct"></div>
+    <button id="soundBtn" class="btn sound">🔈 Tap to hear the doom</button>
+    <div class="stagechips" aria-label="Preview a stage">
+      <span class="muted">Preview:</span>
+      <button class="chip stagechip" data-s="0">Quiet</button>
+      <button class="chip stagechip" data-s="1">Faint</button>
+      <button class="chip stagechip" data-s="2">Warming</button>
+      <button class="chip stagechip" data-s="3">Louder</button>
+      <button class="chip stagechip" data-s="4">DOOM</button>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button class="btn primary" id="addBtn">＋ Add deadline</button>
+    <button class="btn ghost" id="shareBtn">📣 Doom Forecast</button>
+  </div>
+
+  <section id="list" class="list"></section>
+  <footer class="foot">Everything stays on this device. <a id="privacyLink" href="privacy.html">Privacy</a></footer>
+</main>
+
+<div id="scrim"></div>
+
+<section class="sheet" id="editSheet" aria-label="Deadline">
+  <div class="grab"></div>
+  <h2 id="edTitle">New deadline</h2>
+  <form id="editForm" autocomplete="off">
+    <label>What is it?
+      <input id="fName" type="text" maxlength="60" placeholder="Rent, propane, DMV, taxes…" enterkeyhint="done">
+    </label>
+    <label>When is it due?
+      <input id="fWhen" type="datetime-local">
+    </label>
+    <div class="lbl">Pick an icon</div>
+    <div id="emojiRow" class="row wrap"></div>
+    <label>Category (optional)
+      <input id="fCat" type="text" maxlength="24" placeholder="Rent">
+    </label>
+    <div class="row gap">
+      <button type="button" class="btn primary grow" id="edSave">Save</button>
+      <button type="button" class="btn ghost closeSheet">Cancel</button>
+    </div>
+    <div class="row gap">
+      <button type="button" class="btn ghost grow" id="edDone" hidden>Mark done</button>
+      <button type="button" class="btn danger" id="edDelete" hidden>Delete</button>
+    </div>
+  </form>
+</section>
+
+<section class="sheet" id="settingsSheet" aria-label="Settings">
+  <div class="grab"></div>
+  <h2>Settings</h2>
+  <div class="grp">
+    <div class="lbl">Sound</div>
+    <label class="row between">Volume <input id="vol" type="range" min="0" max="100" value="70"></label>
+    <label class="row between">Mute <input id="muteChk" type="checkbox"></label>
+    <div class="lbl">Saxophone</div>
+    <div id="packRow" class="row wrap"></div>
+  </div>
+  <div class="grp">
+    <div class="lbl">Theme</div>
+    <div id="themeRow" class="row wrap"></div>
+  </div>
+  <div class="grp">
+    <label class="row between">Alerts when doom rises <input id="alertsChk" type="checkbox"></label>
+    <p class="muted small">24 hours before, 1 hour before, and at the deadline. On the web these only fire while Doom Clock is open or running in the background; the Android app schedules them with your phone.</p>
+  </div>
+  <div class="grp webonly" id="packBox">
+    <div class="lbl">🎷 Doom Pack</div>
+    <p class="muted small" id="packState"></p>
+    <a class="btn ghost block" id="buyPack" href="#" target="_blank" rel="noopener">Get the Doom Pack on Gumroad</a>
+    <div id="codeBox">
+      <div class="row gap"><input id="codeIn" type="text" placeholder="DOOM-XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" spellcheck="false"><button class="btn primary" id="unlockBtn" type="button">Unlock</button></div>
+    </div>
+  </div>
+  <div class="grp webonly">
+    <a class="btn ghost block" id="kofi" href="#" target="_blank" rel="noopener">☕ Leave a tip on Ko-fi</a>
+  </div>
+  <div class="grp"><button class="btn danger block" id="resetBtn" type="button">Erase all my data</button></div>
+  <p class="muted small center">Doom Clock 1.0 · no accounts · no tracking</p>
+  <button class="btn ghost block closeSheet">Close</button>
+</section>
+
+<section class="sheet" id="shareSheet" aria-label="Share">
+  <div class="grab"></div>
+  <h2>Your Doom Forecast</h2>
+  <img id="cardImg" alt="Your Doom Forecast card" class="cardimg">
+  <div class="row gap">
+    <button class="btn primary grow" id="doShare">Share</button>
+    <button class="btn ghost" id="doSave">Save image</button>
+  </div>
+  <button class="btn ghost block closeSheet">Close</button>
+</section>
+
+<div id="toast" role="status"></div>
+<script src="js/config.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
